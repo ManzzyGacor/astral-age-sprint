@@ -98,8 +98,8 @@ def main():
     filt.append("[a][pad]amix=inputs=2:normalize=0[aout]")
     run(["ffmpeg", "-v", "error", "-y"] + inputs +
         ["-filter_complex", ";".join(filt), "-map", "[v]", "-map", "[aout]",
-         "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
-         "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", VIDEO])
+         "-c:v", "libx264", "-preset", "medium", "-crf", "27", "-pix_fmt", "yuv420p",
+         "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", VIDEO])
 
     # 3. Keyframes sheet, exactly per RULES.txt.
     dur = subprocess.run(["ffprobe", "-v", "error", "-show_entries",
